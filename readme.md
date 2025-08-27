@@ -16,13 +16,13 @@
 
 ## 🧱 구성 요소 (예시 포함)
 
-| 구성 | 설명 |
-|------|------|
-| `HelloController.java` | `/hello` GET 엔드포인트 예제 |
-| `HelloService.java` | 비즈니스 로직 예제 |
-| `HelloRepository.java` | H2 DB 연동 예제 |
-| `application.yml` | 환경 설정 파일 (port, DB 등) |
-| `OpenApiConfig.java` | Swagger(OpenAPI 3) 기본 설정 |
+| 구성                            | 설명 |
+|-------------------------------|------|
+| `APIController.java`          | `/hello` GET 엔드포인트 예제 |
+| `APIService.java`           | 비즈니스 로직 예제 |
+| `APIRepository.java`        | H2 DB 연동 예제 |
+| `application.yml`             | 환경 설정 파일 (port, DB 등) |
+| `OpenApiConfig.java`          | Swagger(OpenAPI 3) 기본 설정 |
 | `GlobalExceptionHandler.java` | 예외 처리용 `@RestControllerAdvice` 샘플 |
 
 ---
@@ -63,58 +63,45 @@ src/
 ├── main/
 │   ├── java/
 │   │   └── com/d0iloppa/springboot3/template/
-│   │       ├── controller/             # REST Controller
-│   │       ├── service/                # Service 계층
-│   │       ├── repository/             # Repository (JPA/H2 예제)
 │   │       ├── config/                 # Swagger, App Config
+│   │       ├── controller/             # REST Controller
+│   │       ├── repository/             # Repository (JPA/H2 예제)
+│   │       ├── service/                # Service 계층
+│   │       ├── util/                   # 공용 유틸 클래스
 │   │       └── BackendApplication.java # Spring Boot 실행 진입점
 │   └── resources/
 │       ├── application.yml    # 설정
-│       └── static/            # 정적 리소스 (optional)
+│       └── static/            # 정적 리소스
 └── test/
     └── java/                  # JUnit5 + Spring Boot Test
 ```
 
 ---
 
-## 📦 Dependencies (pom.xml 주요 부분)
+## 📦 Dependencies (gradle 주요 부분)
 
-```xml
-<dependencies>
-    <!-- Spring Boot Web -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
+``` gradle
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	compileOnly 'org.projectlombok:lombok'
+	runtimeOnly 'org.postgresql:postgresql'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.security:spring-security-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    <!-- Lombok -->
-    <dependency>
-        <groupId>org.projectlombok</groupId>
-        <artifactId>lombok</artifactId>
-        <optional>true</optional>
-    </dependency>
+	// Thymeleaf
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 
-    <!-- Swagger / OpenAPI -->
-    <dependency>
-        <groupId>org.springdoc</groupId>
-        <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-        <version>2.8.3</version>
-    </dependency>
+	// Swagger (springdoc-openapi)
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
 
-    <!-- H2 Database (개발용) -->
-    <dependency>
-        <groupId>com.h2database</groupId>
-        <artifactId>h2</artifactId>
-        <scope>runtime</scope>
-    </dependency>
-
-    <!-- Spring Boot Test -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-test</artifactId>
-        <scope>test</scope>
-    </dependency>
-</dependencies>
+	// --- Gson ---
+	implementation 'com.google.code.gson:gson:2.11.0'
+}
 ```
 
 ---

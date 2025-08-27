@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: backend
+
+  logging:
+    level:
+      org.springdoc: DEBUG
+      org.springframework: DEBUG
+
+  datasource:
+    url: jdbc:postgresql://doiloppa.iptime.org:5432/lsh
+    username: admin
+    password: dbdnpfzjs1!
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  security:
+    user:
+      name: admin
+      password: 1234
+
+  springdoc:
+    api-docs:
+      path: /v3/api-docs
+    swagger-ui:
+      path: /swagger-ui/index.html

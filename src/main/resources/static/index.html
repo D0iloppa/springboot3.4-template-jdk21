@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>🚀 springboot3.4-template-jdk21</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 2rem auto;
+      max-width: 900px;
+      padding: 0 1rem;
+      background: #fafafa;
+      color: #333;
+    }
+    h1, h2, h3 {
+      border-bottom: 1px solid #ddd;
+      padding-bottom: .3rem;
+    }
+    pre {
+      background: #f6f8fa;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    code {
+      background: #f6f8fa;
+      padding: .2rem .4rem;
+      border-radius: 4px;
+      font-size: 90%;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: .6rem;
+      text-align: left;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    .block {
+      background: #f6f8fa;
+      padding: 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🚀 springboot3.4-template-jdk21</h1>
+
+<p><strong>📌 JDK 21</strong> 기반, <strong>Spring Boot 3.4.x</strong> 를 사용한 <strong>웹 애플리케이션 템플릿 프로젝트</strong></p>
+
+<hr>
+
+<h2>✅ 주요 구성</h2>
+<ul>
+  <li>Spring Boot : <code>3.4.x</code></li>
+  <li>Build Tool : Gradle (<code>jar</code> packaging)</li>
+  <li>Lombok : 보일러플레이트 코드 제거용</li>
+  <li>Swagger (springdoc-openapi) : API 문서 자동화</li>
+  <li>H2 Database (in-memory, 예제용)</li>
+  <li>Controller / Service / Repository 기본 계층 구조</li>
+</ul>
+
+<hr>
+
+<h2>🧱 구성 요소</h2>
+
+<table>
+  <thead>
+  <tr><th>구성</th><th>설명</th></tr>
+  </thead>
+  <tbody>
+  <tr><td><code>APIController.java</code></td><td><code>/hello</code> GET 엔드포인트 예제</td></tr>
+  <tr><td><code>APIService.java</code></td><td>비즈니스 로직 예제</td></tr>
+  <tr><td><code>APIRepository.java</code></td><td>H2 DB 연동 예제</td></tr>
+  <tr><td><code>application.yml</code></td><td>환경 설정 파일 (port, DB 등)</td></tr>
+  <tr><td><code>OpenApiConfig.java</code></td><td>Swagger(OpenAPI 3) 기본 설정</td></tr>
+  <tr><td><code>GlobalExceptionHandler.java</code></td><td>예외 처리용 <code>@RestControllerAdvice</code> 샘플</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>📦 Swagger</h2>
+<div class="block">
+  <p><strong>엔드포인트:</strong></p>
+  <pre>http://localhost:8080/swagger-ui/index.html</pre>
+  <p>→ Controller에 선언된 <code>@RestController</code>, <code>@RequestMapping</code> 기반으로 API 문서 자동 생성</p>
+</div>
+
+<hr>
+
+<h2>🛠️ 환경</h2>
+<ul>
+  <li>Java 21</li>
+  <li>Spring Boot 3.4.x</li>
+  <li>IDE : IntelliJ IDEA, VS Code, Eclipse (추천: IntelliJ)</li>
+</ul>
+
+<hr>
+
+<h2>📁 디렉토리 구조</h2>
+<pre>
+src/
+├── main/
+│   ├── java/
+│   │   └── com/d0iloppa/springboot3/template/
+│   │       ├── config/
+│   │       ├── controller/
+│   │       ├── repository/
+│   │       ├── service/
+│   │       ├── util/
+│   │       └── BackendApplication.java
+│   └── resources/
+│       ├── application.yml
+│       └── static/
+└── test/
+    └── java/
+</pre>
+
+<hr>
+
+<h2>🚀 시작하기</h2>
+<ol>
+  <li>Git Clone
+    <pre>git clone https://github.com/D0iloppa/springboot3.4-template-jdk21.git
+cd springboot3.4-template-jdk21</pre>
+  </li>
+  <li>빌드 & 실행
+    <pre>./gradlew bootRun</pre>
+  </li>
+  <li>접속
+    <pre>
+<a href="/swagger-ui/index.html" target="_blank">SWAGGER /swagger-ui/index.html</a>
+    </pre>
+  </li>
+</ol>
+
+
+<h2>🧪 API 테스트</h2>
+
+<div style="padding:1rem; background:#f9f9f9; border-radius:6px; margin:1rem 0;">
+  <label>
+    이름: <input type="text" id="nameInput" value="Doil">
+  </label>
+  <br><br>
+  <label>
+    나이: <input type="number" id="ageInput" value="19">
+  </label>
+  <br><br>
+  <button onclick="postSample()">POST /api/sample</button>
+</div>
+
+<pre id="postResult" style="background:#eef; padding:1rem; border-radius:6px;"></pre>
+
+<script>
+  function postSample() {
+    const name = document.getElementById("nameInput").value;
+    const age = parseInt(document.getElementById("ageInput").value, 10);
+
+    fetch('/api/sample', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, age })
+    })
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("postResult").textContent = "✅ Response:\n" + data;
+    })
+    .catch(err => {
+      document.getElementById("postResult").textContent = "❌ Error:\n" + err;
+    });
+  }
+</script>
+
+</body>
+</html>

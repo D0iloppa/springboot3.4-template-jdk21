@@ -1,4 +1,4 @@
-package com.doyclopedia.backend;
+package com.d0iloppa.springboot3.template;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
