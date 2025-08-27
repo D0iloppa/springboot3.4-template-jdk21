@@ -2,9 +2,11 @@ package com.d0iloppa.springboot3.template.controller;
 
 
 
+import com.d0iloppa.springboot3.template.dto.SampleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -31,9 +33,17 @@ public class APIController {
         return String.format("Hello, World🐋. It's %s", time);
     }
 
+    @Operation(summary = "Sample API", description = "POST 테스트용 SAMPLE API 입니다.")
     @PostMapping("/sample")
-    public String createSample(@RequestBody SampleRequest request) {
-        return "Received: " + request.getName() + " (" + request.getAge() + ")";
+    public ResponseEntity<SampleResponse> samplePost(@RequestBody SampleRequest request) {
+
+        SampleResponse response = SampleResponse.builder()
+                .message("샘플 생성 성공 🐋")
+                .name(request.getName())
+                .age(request.getAge())
+                .build();
+
+        return ResponseEntity.ok(response); // 상태 200 + JSON 응답
     }
 
 }
